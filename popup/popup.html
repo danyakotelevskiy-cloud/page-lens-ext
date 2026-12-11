@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Lens</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>Page Lens</h1>
+      <span id="host-label" class="host"></span>
+    </header>
+
+    <div id="unavailable-box" class="notice" hidden>
+      На этой странице инспектор недоступен
+    </div>
+
+    <section id="inspector-section" hidden>
+      <div class="card">
+        <div id="page-title" class="page-title"></div>
+        <div class="stats">
+          <div><span>Слов:</span> <strong id="stat-words">0</strong></div>
+          <div><span>Время чтения:</span> <strong id="stat-time">1 мин</strong></div>
+          <div><span>Заголовки (H1-H3):</span> <strong id="stat-headings">0</strong></div>
+          <div><span>Ссылки:</span> <strong id="stat-links">0</strong></div>
+          <div><span>Img без alt:</span> <strong id="stat-img-alt">0</strong></div>
+        </div>
+      </div>
+
+      <div class="card controls">
+        <button id="toggle-widget-btn" type="button" class="btn">
+          Скрыть виджет на странице
+        </button>
+
+        <label class="check">
+          <input id="popup-headings-check" type="checkbox" />
+          <span>Подсветить заголовки</span>
+        </label>
+
+        <label class="check">
+          <input id="popup-images-check" type="checkbox" />
+          <span>Подсветить img без alt</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Заметки по доменам</h2>
+      <div id="notes-list" class="notes-list"></div>
+    </section>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
